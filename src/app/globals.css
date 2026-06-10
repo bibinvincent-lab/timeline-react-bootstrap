@@ -47,3 +47,127 @@ a {
     color-scheme: dark;
   }
 }
+/* =================================
+   TIMELINE
+================================= */
+
+.timeline {
+  position: relative;
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 40px 0;
+}
+
+.timeline::before {
+  content: "";
+  position: absolute;
+  width: 4px;
+  background: #0d6efd;
+  top: 0;
+  bottom: 0;
+  left: 50%;
+  transform: translateX(-50%);
+}
+
+.timeline-item {
+  position: relative;
+  width: 50%;
+  margin-bottom: 60px;
+}
+
+.timeline-item.left {
+  left: 0;
+  padding-right: 60px;
+}
+
+.timeline-item.right {
+  left: 50%;
+  padding-left: 60px;
+}
+
+.timeline-card {
+  border: 0;
+  border-radius: 16px;
+  transition: all 0.25s ease;
+}
+
+.timeline-card:hover {
+  transform: translateY(-5px);
+}
+
+.timeline-date {
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #6c757d;
+  margin-bottom: 12px;
+}
+
+.timeline-dot {
+  position: absolute;
+  top: 30px;
+  width: 22px;
+  height: 22px;
+  background: #0d6efd;
+  border-radius: 50%;
+  border: 4px solid #fff;
+  box-shadow: 0 0 0 4px #0d6efd;
+  z-index: 5;
+}
+
+.timeline-item.left .timeline-dot {
+  right: -11px;
+}
+
+.timeline-item.right .timeline-dot {
+  left: -11px;
+}
+
+/* connector line */
+
+.timeline-item.left .timeline-card::after {
+  content: "";
+  position: absolute;
+  top: 40px;
+  right: -60px;
+  width: 60px;
+  height: 3px;
+  background: #0d6efd;
+}
+
+.timeline-item.right .timeline-card::before {
+  content: "";
+  position: absolute;
+  top: 40px;
+  left: -60px;
+  width: 60px;
+  height: 3px;
+  background: #0d6efd;
+}
+
+/* ===============================
+   MOBILE
+================================ */
+
+@media (max-width: 768px) {
+  .timeline::before {
+    left: 25px;
+  }
+
+  .timeline-item {
+    width: 100%;
+    left: 0 !important;
+    padding-left: 70px !important;
+    padding-right: 0 !important;
+  }
+
+  .timeline-dot {
+    left: 14px !important;
+    right: auto !important;
+  }
+
+  .timeline-item.left .timeline-card::after,
+  .timeline-item.right .timeline-card::before {
+    left: -45px;
+    width: 45px;
+  }
+}
