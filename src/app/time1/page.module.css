@@ -1,3 +1,4 @@
+/* /home/kba/Documents/Projects/timeline-react-bootstrap/src/app/time1/page.module.css */
 /* Timeline page styles */
 .timelineContainer {
   position: relative;
@@ -11,7 +12,7 @@
   top: 0;
   width: 6px;
   height: 100%;
-  background: #e3342f;
+  background: gray;
   transform: translateX(-50%);
   border-radius: 4px;
   z-index: 1;
@@ -23,18 +24,25 @@
   z-index: 2;
 }
 
-.timelineCenter {
+/* .timelineCenter {
   position: relative;
   display: flex;
   justify-content: center;
   align-items: center;
+} */
+ .timelineCenter {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 100px;
 }
 
 .timelineDot {
   width: 16px;
   height: 16px;
   background: #fff;
-  border: 4px solid #e3342f;
+  border: 4px solid blue;
   border-radius: 50%;
   box-shadow: 0 0 0 6px rgba(227,52,47,0.06);
 }

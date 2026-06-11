@@ -1,3 +1,4 @@
+// /home/kba/Documents/Projects/timeline-react-bootstrap/src/app/time1/page.js
 "use client";
 
 import { useEffect, useMemo, useState } from "react";
@@ -23,9 +24,12 @@ export default function TimePage() {
 
     const load = async () => {
       try {
-        const res = await fetch("/api/timeline");
-        const payload = await res.json();
-        if (mounted) setEvents(payload);
+const res = await fetch("/api/timeline");
+const result = await res.json();
+
+if (mounted && result.success) {
+  setEvents(result.payload);
+}
       } catch (err) {
         console.error(err);
       }

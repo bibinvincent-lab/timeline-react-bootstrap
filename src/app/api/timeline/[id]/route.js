@@ -1,8 +1,9 @@
+// /home/kba/Documents/Projects/timeline-react-bootstrap/src/app/api/timeline/[id]/route.js
 import data from '@/data/timeline.json';
 import { NextResponse } from 'next/server';
 
 export async function GET(request, { params }) {
-  const { id } = params;
+  const { id } = await params;
 
   const event = data.find(
     (item) => item.id.toString() === id
@@ -15,5 +16,9 @@ export async function GET(request, { params }) {
     );
   }
 
-  return NextResponse.json(event);
+  return NextResponse.json({
+  success: true,
+  message: "Timeline event fetched successfully",
+  payload: event,
+});
 }

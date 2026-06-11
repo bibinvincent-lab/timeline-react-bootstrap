@@ -1,6 +1,7 @@
 "use client";
-
-import data from "@/data/timeline.json";
+// /home/kba/Documents/Projects/timeline-react-bootstrap/src/app/time1/[id]/page.js
+import { useEffect, useState } from "react";
+// import data from "@/data/timeline.json";
 import { notFound, useParams } from "next/navigation";
 import Link from "next/link";
 import { Container, Card, Badge } from "react-bootstrap";
@@ -10,13 +11,39 @@ export default function TimelineDetail() {
   const params = useParams();
   const id = params.id;
 
-  const event = data.find(
-    (item) => item.id.toString() === id
-  );
+const [event, setEvent] = useState(null);
+const [loading, setLoading] = useState(true);
 
-  if (!event) {
-    notFound();
+useEffect(() => {
+  const load = async () => {
+    try {
+      const res = await fetch(`/api/timeline/${id}`);
+      const result = await res.json();
+
+      if (result.success) {
+        setEvent(result.payload);
+      } else {
+        notFound();
+      }
+    } catch (err) {
+      console.error(err);
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  if (id) {
+    load();
   }
+}, [id]);
+
+if (loading) {
+  return <Container className="py-5">Loading...</Container>;
+}
+
+if (!event) {
+  return null;
+}
 
   return (
     <Container className="py-5">
