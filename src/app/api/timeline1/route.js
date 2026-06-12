@@ -3,7 +3,7 @@ import { NextResponse } from "next/server";
 
 export async function GET() {
   const [rows] = await pool.query(
-    "SELECT * FROM timeline ORDER BY date ASC"
+    "SELECT * FROM timeline"
   );
 
   return NextResponse.json({

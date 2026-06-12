@@ -1,0 +1,88 @@
+/* /home/kba/Documents/Projects/timeline-react-bootstrap/src/app/time1/page.module.css */
+/* Timeline page styles */
+.timelineContainer {
+  position: relative;
+  padding-top: 2rem;
+  padding-bottom: 2rem;
+}
+
+.line {
+  position: absolute;
+  left: 50%;
+  top: 0;
+  width: 6px;
+  height: 100%;
+  background: gray;
+  transform: translateX(-50%);
+  border-radius: 4px;
+  z-index: 1;
+}
+
+.timelineRow {
+  position: relative;
+  margin: 2rem 0;
+  z-index: 2;
+}
+
+/* .timelineCenter {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+} */
+ .timelineCenter {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  padding-top: 100px;
+}
+
+.timelineDot {
+  width: 16px;
+  height: 16px;
+  background: #fff;
+  border: 4px solid blue;
+  border-radius: 50%;
+  box-shadow: 0 0 0 6px rgba(227,52,47,0.06);
+}
+
+.cardWrap {
+  width: 100%;
+  display: inline-block;
+}
+
+@media (min-width: 768px) {
+  .cardWrap {
+    max-width: calc(100% - 2rem);
+  }
+
+  .timelineContainer .col-md-5:first-child .cardWrap {
+    margin-left: auto;
+  }
+
+  .timelineContainer .col-md-5:last-child .cardWrap {
+    margin-right: auto;
+  }
+}
+
+@media (max-width: 767.98px) {
+  .line {
+    left: 20px;
+    transform: none;
+    width: 4px;
+  }
+
+  .timelineCenter {
+    display: none;
+  }
+
+  .timelineRow {
+    margin-left: 0;
+    margin-right: 0;
+  }
+
+  .cardWrap {
+    margin-left: 48px;
+  }
+}
