@@ -26,3 +26,41 @@ export async function GET(request, { params }) {
     payload: rows[0],
   });
 }
+
+export async function PUT(req, { params }) {
+  try {
+    const { id } = await params;
+    const body = await req.json();
+
+    await pool.execute(
+      `UPDATE timeline
+       SET title=?, subtitle=?, category=?, status=?, description=?
+       WHERE id=?`,
+      [
+        body.title,
+        body.subtitle,
+        body.category,
+        body.status,
+        body.description,
+        id,
+      ]
+    );
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+  }
+}
+
+export async function DELETE(req, { params }) {
+  try {
+    const { id } = await params;
+    await pool.execute("DELETE FROM timeline WHERE id=?", [id]);
+
+    return NextResponse.json({ success: true });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+  }
+}

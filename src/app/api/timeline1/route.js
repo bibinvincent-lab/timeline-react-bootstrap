@@ -12,3 +12,27 @@ export async function GET() {
     payload: rows,
   });
 }
+
+export async function POST(req) {
+  try {
+    const body = await req.json();
+
+    const [result] = await pool.execute(
+      `INSERT INTO timeline (title, subtitle, category, status, date, description)
+       VALUES (?, ?, ?, ?, ?, ?)`,
+      [
+        body.title || null,
+        body.subtitle || null,
+        body.category || null,
+        body.status || null,
+        body.date || null,
+        body.description || null,
+      ]
+    );
+
+    return NextResponse.json({ success: true, id: result.insertId }, { status: 201 });
+  } catch (err) {
+    console.error(err);
+    return NextResponse.json({ success: false, message: err.message }, { status: 500 });
+  }
+}
